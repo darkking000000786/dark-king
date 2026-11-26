@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Non-PII storefront user profile and style preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "preferredStyles": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredStyles", "createdAt", "updatedAt"]
+    },
+    "ShippingProfile": {
+      "title": "ShippingProfile",
+      "description": "Isolated user PII for order fulfillment and delivery",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "addressLine": { "type": "string", "minLength": 4, "maxLength": 200 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "postalCode": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "phone", "addressLine", "city", "postalCode", "updatedAt"]
+    },
+    "RecommendationSignals": {
+      "title": "RecommendationSignals",
+      "description": "Persisted behavioral affinities for personalized product recommendations",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "viewedIds": { "type": "array" },
+        "wishlistIds": { "type": "array" },
+        "preferredCategories": { "type": "array" },
+        "preferredStyles": { "type": "array" },
+        "categoryWeights": { "type": "object" },
+        "recentSearches": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "viewedIds", "wishlistIds", "preferredCategories", "preferredStyles", "categoryWeights", "recentSearches", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Persisted item in a user shopping bag",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "variant": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "quantity": { "type": "integer" },
+        "unitPriceCents": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "productId", "variant", "quantity", "unitPriceCents", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Real-time tracked customer order with fulfillment state",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "shippingCity": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shippingSummary": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "packed", "in_transit", "out_for_delivery", "delivered"]
+        },
+        "currentHub": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "carrierName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "trackingCode": { "type": "string", "minLength": 4, "maxLength": 48 },
+        "etaText": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "progressPercent": { "type": "integer" },
+        "subtotalCents": { "type": "integer" },
+        "shippingCents": { "type": "integer" },
+        "totalCents": { "type": "integer" },
+        "itemCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "recipientName",
+        "shippingCity",
+        "shippingSummary",
+        "status",
+        "currentHub",
+        "carrierName",
+        "trackingCode",
+        "etaText",
+        "progressPercent",
+        "subtotalCents",
+        "shippingCents",
+        "totalCents",
+        "itemCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item belonging to a customer order",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "variant": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "image": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "quantity": { "type": "integer" },
+        "unitPriceCents": { "type": "integer" }
+      },
+      "required": ["orderId", "userId", "productId", "productName", "variant", "image", "quantity", "unitPriceCents"]
+    },
+    "OrderEvent": {
+      "title": "OrderEvent",
+      "description": "Immutable carrier scan or fulfillment milestone event for an order",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "packed", "in_transit", "out_for_delivery", "delivered"]
+        },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "detail": { "type": "string", "minLength": 2, "maxLength": 240 },
+        "occurredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "status", "title", "location", "detail", "occurredAt"]
+    },
+    "CatalogOverride": {
+      "title": "CatalogOverride",
+      "description": "Admin-managed price, availability, and delivery promise override for a catalog product",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "priceCents": { "type": "integer" },
+        "availability": { "type": "string", "enum": ["In Stock", "Limited Run", "Out of Stock"] },
+        "deliveryNote": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "priceCents", "availability", "deliveryNote", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public-safe storefront user profile and style affinities"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/ShippingProfile" },
+      "description": "PII-isolated shipping details restricted strictly to the owner"
+    },
+    "/users/{userId}/preferences/{docId}": {
+      "schema": { "$ref": "#/entities/RecommendationSignals" },
+      "description": "Persisted browsing signals and recommendation weights for the owner"
+    },
+    "/users/{userId}/cartItems/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Shopping bag line items subcollection owned by the user"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with real-time fulfillment state"
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items under a parent order"
+    },
+    "/orders/{orderId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/OrderEvent" },
+      "description": "Immutable real-time carrier scan events for an order"
+    },
+    "/catalogOverrides/{productId}": {
+      "schema": { "$ref": "#/entities/CatalogOverride" },
+      "description": "Publicly readable catalog pricing and stock overrides writable only by verified admins"
+    }
+  }
+}

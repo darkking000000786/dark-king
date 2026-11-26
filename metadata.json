@@ -1,0 +1,8 @@
+{
+  "name": "Solvik",
+  "description": "Curated modern design objects storefront with personalized product recommendations and real-time order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
